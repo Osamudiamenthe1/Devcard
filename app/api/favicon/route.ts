@@ -191,8 +191,7 @@ function parseIconsFromHtml(html: string, baseUrl: string): IconCandidate[] {
 function decodeDataUri(
   dataUri: string,
 ): { buffer: ArrayBuffer; contentType: string } | null {
-  const match = dataUri.match(/^data:([^;,]+)?(;base64)?,(.*)$/s);
-  if (!match) return null;
+const match = dataUri.match(/^data:([^;,]+)?(;base64)?,([\s\S]*)$/);  if (!match) return null;
 
   const contentType = match[1] || "image/png";
   const isBase64 = Boolean(match[2]);
