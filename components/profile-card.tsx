@@ -38,6 +38,8 @@ type CopyState = "idle" | "done" | "failed";
 
 const PROFILE = {
   name: "Uhumwangho Osamudiamen Godson",
+  firstName: "Osamudiamen",       // ← ADD
+  lastName: "Uhumwangho",         // ← ADD
   title: "Web Developer",
   status: "Available for work",
   statusDetail: "",
@@ -46,8 +48,8 @@ const PROFILE = {
   profileImage: "/Me.jfif",
   email: "osamudiamen025@gmail.com",
   calUrl: "",
-  portfolioUrl: "https://github.com/Osamudiamenthe1", // was: "https://osamudiamen.vercel.app"
-  studioUrl: "https://github.com/Osamudiamenthe1", // was: "https://osamudiamen.vercel.app"
+  portfolioUrl: "https://github.com/Osamudiamenthe1",
+  studioUrl: "https://github.com/Osamudiamenthe1",
   resumeUrl: "/Resume.pdf",
 };
 
