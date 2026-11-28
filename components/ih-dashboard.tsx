@@ -259,41 +259,53 @@ function CodePanel({
 }
 
 function ProjectGrid() {
+  const [failedIcons, setFailedIcons] = useState<Set<string>>(new Set());
+
   return (
     <ul className="flex flex-wrap justify-center gap-2">
-      {PROJECTS.map((project, index) => (
-        <li
-          key={project.name}
-          className="ih-project relative w-[calc(25%-0.375rem)]"
-          style={{ "--i": index } as React.CSSProperties}
-        >
-          <a
-            href={project.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`Open ${project.name}`}
-            title={project.name}
-            className="flex flex-col items-center gap-1 rounded-md p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ih-accent/70"
+      {PROJECTS.map((project, index) => {
+        const hasFailed = failedIcons.has(project.name);
+        return (
+          <li
+            key={project.name}
+            className="ih-project relative w-[calc(25%-0.375rem)]"
+            style={{ "--i": index } as React.CSSProperties}
           >
-            <span className="grid size-8 place-items-center rounded-md border border-ih-line bg-ih-raised p-1">
-              <Image
-                src={project.icon}
-                alt=""
-                width={28}
-                height={28}
-                className="size-full object-contain"
-              />
-            </span>
-            <span className="w-full truncate text-center text-[8px] leading-none text-ih-dim">
-              {project.name}
-            </span>
-          </a>
-        </li>
-      ))}
+            <a
+              href={project.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`Open ${project.name}`}
+              title={project.name}
+              className="flex flex-col items-center gap-1 rounded-md p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ih-accent/70"
+            >
+              <span className="grid size-8 place-items-center rounded-md border border-ih-line bg-ih-raised p-1">
+                {hasFailed ? (
+                  <Blocks className="size-4 text-ih-faint" aria-hidden="true" />
+                ) : (
+                  <Image
+                    src={project.icon}
+                    alt=""
+                    width={28}
+                    height={28}
+                    className="size-full object-contain"
+                    unoptimized
+                    onError={() => {
+                      setFailedIcons((prev) => new Set(prev).add(project.name));
+                    }}
+                  />
+                )}
+              </span>
+              <span className="w-full truncate text-center text-[8px] leading-none text-ih-dim">
+                {project.name}
+              </span>
+            </a>
+          </li>
+        );
+      })}
     </ul>
   );
 }
-
 function OpenSourcePanel({
   github,
   source,
@@ -446,6 +458,7 @@ export function IhDashboard({
             src={AVATAR}
             alt=""
             fill
+            unoptimized
             sizes="24px"
             className="object-cover"
           />

@@ -33,24 +33,27 @@ export type DashboardData = {
   MESSAGES: { github?: string };
 };
 
-/* Identity is static copy, not a statistic. The handle is set from the
-   configured GitHub username when the data is built. */
 export const STATS_IDENTITY = {
   AVATAR: "/Me.webp",
-  ROLE: "Web developer, Software developer and technical product partner",
+  ROLE: "Web developer and software engineer",
 } as const;
 
-/* Real project links. Shown in the Open Source tab of the stats side. */
+/* Real project links. Icons are fetched automatically from each project's
+   own site via the /api/favicon route — no local icon files needed. */
+const getHostname = (url: string) => {
+  try {
+    return new URL(url).hostname;
+  } catch {
+    return "";
+  }
+};
+
 export const PROJECTS = [
-  { name: "Kanbi", icon: "/Project-icons/kanbi.png", url: "https://kanbi.vercel.app/" },
-  { name: "Clario", icon: "/Project-icons/clario.png", url: "https://clario-hub.vercel.app/dashboard" },
-  { name: "Subsight", icon: "/Project-icons/subsight.svg", url: "https://subsight-tracker.vercel.app/" },
-  { name: "Loopr", icon: "/Project-icons/loopr.svg", url: "https://loopr-io.vercel.app/" },
-  { name: "Keyping", icon: "/Project-icons/keyping.svg", url: "https://key-ping.vercel.app/" },
-  { name: "Readlyn", icon: "/Project-icons/readlyn.svg", url: "https://readlyn.vercel.app/" },
-  {
-    name: "Minimalist Toolkit",
-    icon: "/Project-icons/minimalist-toolkit.png",
-    url: "https://minimalist-toolkit.vercel.app/",
-  },
-] as const;
+  { name: "RudeTurkey", url: "https://rudeturkey.pages.dev" },
+  { name: "Hexagon Exchange", url: "https://hexagonexchange.pages.dev" },
+  { name: "Nora of the Good Life", url: "https://noraofthegoodlife.pages.dev" },
+  { name: "Hexanova Luxury", url: "https://hexanova-luxury.vercel.app/" },
+].map((project) => ({
+  ...project,
+  icon: `/api/favicon?domain=${getHostname(project.url)}`,
+}));

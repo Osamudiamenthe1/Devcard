@@ -183,7 +183,7 @@ export function ProfileCard({ data }: { data: DashboardData }) {
     play(next);
   }, [isDark, setTheme, play]);
 
-   // A failed image request must not leave the card stuck on the initials.
+  // A failed image request must not leave the card stuck on the initials.
   // Try the other local asset once, then show the initials only if both fail.
   const handleAvatarError = useCallback(() => {
     if (avatarSrc === "/Me.webp") setAvatarSrc(PROFILE.profileImage);
@@ -383,6 +383,7 @@ export function ProfileCard({ data }: { data: DashboardData }) {
                         src="/PFP.png"
                         alt={`${PROFILE.name} photo`}
                         fill
+                        unoptimized
                         sizes="(max-width: 730px) 68px, 84px"
                         className="avatar-swap absolute inset-0 object-contain"
                         onError={() => setShowPhoto(false)}
