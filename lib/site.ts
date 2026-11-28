@@ -1,78 +1,59 @@
 /**
  * Single source of truth for the public facts about this card.
- *
- * Used by the metadata block in `app/layout.tsx`, the JSON-LD graph in
- * `app/page.tsx`, and the generated `robots.txt`, `sitemap.xml` and
- * `manifest.webmanifest` routes. Edit here and every crawler surface follows.
- *
- * The visible card content lives in `components/profile-card.tsx`.
  */
 
-export const SITE_URL = "https://muhammadtanveerabbas.vercel.app";
+export const SITE_URL = "https://osamudiamen.vercel.app";
 
-export const SITE_NAME = "DevCard";
+export const SITE_NAME = "Osamudiamen";
 
 export const PROFILE = {
-  name: "Muhammad Tanveer Abbas",
+  name: "Uhumwangho Osamudiamen Godson",
   /** Given name, used by the Open Graph profile tags. */
-  firstName: "Muhammad",
+  firstName: "Osamudiamen",
   /** Family name, used by the Open Graph profile tags. */
-  lastName: "Tanveer Abbas",
+  lastName: "Uhumwangho",
   /** Short handle, used by the Open Graph profile tags. */
-  username: "muhammadtanveerabbas",
-  jobTitle: "Software Developer | Technical Product Partner",
-  email: "muhammadtanveerabbas.contact@gmail.com",
+  username: "osamudiamenthe1",
+  jobTitle: "Web Developer",
+  email: "osamudiamen025@gmail.com",
   photo: "/Me.jfif",
   resume: "/Resume.pdf",
-  calUrl: "https://cal.com/muhammadtanveerabbas",
+  calUrl: "",
   availability: "Available for work",
   about:
-    "I design, build, and deliver B2B SaaS products and internal tools for startup founders and SMEs.",
+    "Web developer and marine engineer turned builder of clean, responsive sites.",
 } as const;
 
-/** Meta description, used by search engines and the manifest. 130 characters. */
 export const DESCRIPTION =
-  "Digital card of Muhammad Tanveer Abbas, software developer and technical product partner. Book a call or reach any social profile.";
+  "Digital card of Uhumwangho Osamudiamen Godson, web developer. Download my resume or reach me on GitHub.";
 
-/**
- * Open Graph and X description. 121 characters, so it survives the tighter
- * truncation on WhatsApp, Facebook and LinkedIn link previews.
- */
 export const SOCIAL_DESCRIPTION =
-  "Muhammad Tanveer Abbas, software developer and technical product partner. Book a call or reach any profile from one page.";
+  "Uhumwangho Osamudiamen Godson, web developer. Reach any profile from one page.";
 
-/** Search terms this page should rank for. */
 export const KEYWORDS = [
-  "Muhammad Tanveer Abbas",
-  "software developer",
-  "technical product partner",
-  "full stack developer",
+  "Uhumwangho Osamudiamen Godson",
+  "Osamudiamen",
+  "web developer",
+  "marine engineer",
+  "JavaScript developer",
   "Next.js developer",
-  "React developer",
-  "freelance AI developer",
+  "Supabase",
+  "CCNA",
   "digital business card",
   "developer portfolio",
 ];
 
-/** Stack badges, kept in sync with `components/brand-marks.tsx`. */
 export const SKILLS = [
+  "JavaScript",
   "Next.js",
-  "TypeScript",
-  "Tailwind CSS",
-  "Node.js",
+  "SQL",
   "Supabase",
-  "Stripe",
-  "Vercel",
+  "AI Prompting",
+  "CCNA",
 ];
 
-/** Public profiles, kept in sync with the social row in `components/brand-marks.tsx`. */
 export const SOCIALS = [
-  { label: "LinkedIn", url: "https://linkedin.com/in/muhammadtanveerabbas" },
-  { label: "GitHub", url: "https://github.com/muhammadtanveerabbas" },
-  { label: "X", url: "https://x.com/m_tanveerabbas" },
-  { label: "Bluesky", url: "https://bsky.app/profile/mtanveerabbas-dev.bsky.social" },
-  { label: "Medium", url: "https://medium.com/@muhammadtanveerabbas" },
+  { label: "GitHub", url: "https://github.com/Osamudiamenthe1" },
 ];
 
-/** X handle, used by the Twitter card tags. */
-export const X_HANDLE = "@m_tanveerabbas";
+export const X_HANDLE = "";

@@ -45,7 +45,7 @@ export type GitHubStats = {
 
 export async function fetchGitHub(): Promise<SourceResult<GitHubStats>> {
   const token = process.env.GITHUB_TOKEN;
-  const username = process.env.GITHUB_USERNAME || "muhammadtanveerabbas";
+  const username = process.env.GITHUB_USERNAME || "osamudiamenthe1";
   if (!token) return { state: "missing", data: null, message: "GITHUB_TOKEN is not set" };
 
   try {

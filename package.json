@@ -12,14 +12,14 @@
   ],
   "type": "module",
   "license": "MIT",
-  "author": "Muhammad Tanveer Abbas <https://muhammadtanveerabbas.vercel.app/>",
+  "author": "Uhumwangho Osamudiamen Godson <https://osamudiamen.vercel.app>",
   "repository": {
     "type": "git",
-    "url": "https://github.com/MuhammadTanveerAbbas/Devcard.git"
+    "url": "https://github.com/Osamudiamenthe1/Devcard.git"
   },
-  "homepage": "https://github.com/MuhammadTanveerAbbas/Devcard#readme",
+  "homepage": "https://github.com/Osamudiamenthe1/Devcard#readme",
   "bugs": {
-    "url": "https://github.com/MuhammadTanveerAbbas/Devcard/issues"
+    "url": "https://github.com/Osamudiamenthe1/Devcard/issues"
   },
   "scripts": {
     "build": "next build",

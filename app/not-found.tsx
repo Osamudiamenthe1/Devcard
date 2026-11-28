@@ -44,7 +44,7 @@ export default function NotFound() {
               Back to card
             </Link>
             <a
-              href="https://muhammadtanveerabbas.vercel.app/"
+              href="/"
               target="_blank"
               rel="noopener noreferrer"
               className="flex h-10 w-full items-center justify-center gap-2 rounded-xl border border-black/15 font-display text-sm font-medium text-neutral-700 transition-colors hover:bg-black/5 dark:border-white/20 dark:text-neutral-300 dark:hover:bg-white/10"

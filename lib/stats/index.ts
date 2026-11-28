@@ -18,7 +18,7 @@ const EMPTY_GITHUB: DashboardData["GITHUB"] = {
  */
 export async function getDashboardData(): Promise<DashboardData> {
   const github = await fetchGitHub();
-  const username = process.env.GITHUB_USERNAME || "muhammadtanveerabbas";
+  const username = process.env.GITHUB_USERNAME || "osamudiamenthe1";
 
   return {
     ...STATS_IDENTITY,

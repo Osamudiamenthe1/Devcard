@@ -1,6 +1,12 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import Image from "next/image";
 import { useTheme } from "next-themes";
 import {
@@ -18,7 +24,11 @@ import {
 } from "lucide-react";
 import { SOCIALS } from "@/components/brand-marks";
 import { IhDashboard } from "@/components/ih-dashboard";
-import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { useToggleSound } from "@/hooks/use-toggle-sound";
 import { type DashboardData } from "@/lib/dashboard-data";
 
@@ -27,17 +37,17 @@ type CopyState = "idle" | "done" | "failed";
 // ─── Profile ──────────────────────────────────────────────────────────────────
 
 const PROFILE = {
-  name: "Muhammad Tanveer Abbas",
-  title: "Software Developer | Technical Product Partner",
+  name: "Uhumwangho Osamudiamen Godson",
+  title: "Web Developer",
   status: "Available for work",
-  statusDetail: "Booking new builds from next month",
+  statusDetail: "",
   about:
-    "I design, build, and deliver B2B SaaS products and internal tools for startup founders and SMEs.",
+    "Web developer and marine engineer turned builder of clean, responsive sites.",
   profileImage: "/Me.jfif",
-  email: "muhammadtanveerabbas.contact@gmail.com",
-  calUrl: "https://cal.com/muhammadtanveerabbas",
-  portfolioUrl: "https://muhammadtanveerabbas.vercel.app",
-  studioUrl: "https://muhammadtanveerabbas.vercel.app",
+  email: "osamudiamen025@gmail.com",
+  calUrl: "",
+  portfolioUrl: "https://github.com/Osamudiamenthe1", // was: "https://osamudiamen.vercel.app"
+  studioUrl: "https://github.com/Osamudiamenthe1", // was: "https://osamudiamen.vercel.app"
   resumeUrl: "/Resume.pdf",
 };
 
@@ -94,7 +104,8 @@ const TILE_SECONDARY = `${TILE_BASE} border-black/20 bg-white text-neutral-900 h
 const ICON_SECONDARY =
   "flex size-[var(--icon-btn)] shrink-0 items-center justify-center rounded-lg border border-black/20 bg-white text-neutral-700 dark:border-white/15 dark:bg-white/[0.06] dark:text-white/80";
 
-const TILE_LABEL = "font-display text-[11px] font-semibold leading-tight sm:text-[11.5px]";
+const TILE_LABEL =
+  "font-display text-[11px] font-semibold leading-tight sm:text-[11.5px]";
 
 const SOCIAL_BUTTON = `${HIT_AREA} icon-button grid size-10 place-items-center rounded-lg border border-black/20 bg-white text-neutral-700 transition-colors hover:bg-neutral-100 active:bg-neutral-200 dark:border-white/15 dark:bg-white/[0.04] dark:text-white/80 dark:hover:bg-white/[0.1] dark:active:bg-white/[0.16] ${FOCUS_RING}`;
 
@@ -102,9 +113,18 @@ const SOCIAL_BUTTON = `${HIT_AREA} icon-button grid size-10 place-items-center r
 
 type BrandProps = { path: string; color: string; className?: string };
 
-function BrandMark({ path, color, className = "h-[15px] w-[15px]" }: BrandProps) {
+function BrandMark({
+  path,
+  color,
+  className = "h-[15px] w-[15px]",
+}: BrandProps) {
   return (
-    <svg className={className} viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      aria-hidden="true"
+      focusable="false"
+    >
       <path fill={color} d={path} />
     </svg>
   );
@@ -133,7 +153,11 @@ export function ProfileCard({ data }: { data: DashboardData }) {
 
   // Hydration flag without setState inside an effect: the server snapshot is
   // false, the client snapshot is true.
-  const mounted = useSyncExternalStore(subscribeToNothing, () => true, () => false);
+  const mounted = useSyncExternalStore(
+    subscribeToNothing,
+    () => true,
+    () => false,
+  );
 
   useEffect(() => {
     return () => {
@@ -143,7 +167,9 @@ export function ProfileCard({ data }: { data: DashboardData }) {
 
   const canHover = () => {
     if (canHoverRef.current === null) {
-      canHoverRef.current = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
+      canHoverRef.current = window.matchMedia(
+        "(hover: hover) and (pointer: fine)",
+      ).matches;
     }
     return canHoverRef.current;
   };
@@ -157,8 +183,8 @@ export function ProfileCard({ data }: { data: DashboardData }) {
     play(next);
   }, [isDark, setTheme, play]);
 
-  // A failed image request must not leave the card stuck on "MT". Try the
-  // other local asset once, then show the initials only if both fail.
+   // A failed image request must not leave the card stuck on the initials.
+  // Try the other local asset once, then show the initials only if both fail.
   const handleAvatarError = useCallback(() => {
     if (avatarSrc === "/Me.webp") setAvatarSrc(PROFILE.profileImage);
     else setImageError(true);
@@ -171,17 +197,20 @@ export function ProfileCard({ data }: { data: DashboardData }) {
     copyTimer.current = setTimeout(() => setCopyState("idle"), 2200);
   }, []);
 
-  const handleMouseMove = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
-    if (!canHover() || flipped) return;
-    const el = wrapperRef.current;
-    const tilt = tiltRef.current;
-    if (!el || !tilt) return;
-    const { left, top, width, height } = el.getBoundingClientRect();
-    const x = (e.clientX - left) / width - 0.5;
-    const y = (e.clientY - top) / height - 0.5;
-    tilt.style.transform = `rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`;
-    tilt.style.transition = "transform 0.25s ease-out";
-  }, [flipped]);
+  const handleMouseMove = useCallback(
+    (e: React.MouseEvent<HTMLDivElement>) => {
+      if (!canHover() || flipped) return;
+      const el = wrapperRef.current;
+      const tilt = tiltRef.current;
+      if (!el || !tilt) return;
+      const { left, top, width, height } = el.getBoundingClientRect();
+      const x = (e.clientX - left) / width - 0.5;
+      const y = (e.clientY - top) / height - 0.5;
+      tilt.style.transform = `rotateX(${(-y * 4).toFixed(2)}deg) rotateY(${(x * 6).toFixed(2)}deg)`;
+      tilt.style.transition = "transform 0.25s ease-out";
+    },
+    [flipped],
+  );
 
   const handleMouseLeave = useCallback(() => {
     const tilt = tiltRef.current;
@@ -199,12 +228,16 @@ export function ProfileCard({ data }: { data: DashboardData }) {
     setFlipped(true);
     // Move focus to the new face, so the keyboard does not stay on a button
     // that is now inert. The face itself takes no ring.
-    window.requestAnimationFrame(() => backFaceRef.current?.focus({ preventScroll: true }));
+    window.requestAnimationFrame(() =>
+      backFaceRef.current?.focus({ preventScroll: true }),
+    );
   }, []);
 
   const flipToFront = useCallback(() => {
     setFlipped(false);
-    window.requestAnimationFrame(() => flipTriggerRef.current?.focus({ preventScroll: true }));
+    window.requestAnimationFrame(() =>
+      flipTriggerRef.current?.focus({ preventScroll: true }),
+    );
   }, []);
 
   // Escape is the keyboard way back, the same as closing a dialog.
@@ -213,7 +246,9 @@ export function ProfileCard({ data }: { data: DashboardData }) {
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key !== "Escape") return;
       setFlipped(false);
-      window.requestAnimationFrame(() => flipTriggerRef.current?.focus({ preventScroll: true }));
+      window.requestAnimationFrame(() =>
+        flipTriggerRef.current?.focus({ preventScroll: true }),
+      );
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
@@ -245,7 +280,11 @@ export function ProfileCard({ data }: { data: DashboardData }) {
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
-      <div ref={tiltRef} className="flip-3d" style={{ willChange: "transform" }}>
+      <div
+        ref={tiltRef}
+        className="flip-3d"
+        style={{ willChange: "transform" }}
+      >
         <div
           style={frameStyle}
           className={`flip-inner spin-border-animate relative p-[3px] shadow-[0_20px_44px_-18px_rgb(0,0,0/0.45)] dark:shadow-[0_20px_44px_-16px_rgb(0,0,0/0.9)] ${flipped ? "is-flipped" : ""}`}
@@ -255,14 +294,17 @@ export function ProfileCard({ data }: { data: DashboardData }) {
             inert={flipped}
             aria-hidden={flipped || undefined}
           >
-
             {/* ── Top bar ─────────────────────────────────────────────── */}
             {/* No z-index here. The back face stacks after this one in the DOM,
                 so it stays on top if a browser ignores backface-visibility. */}
             <div className="absolute inset-x-0 top-0 grid grid-cols-2 items-center px-3 pt-2.5">
               <button
                 type="button"
-                aria-label={mounted ? `Switch to ${isDark ? "light" : "dark"} mode` : "Switch theme"}
+                aria-label={
+                  mounted
+                    ? `Switch to ${isDark ? "light" : "dark"} mode`
+                    : "Switch theme"
+                }
                 onClick={switchTheme}
                 className={`${PILL} justify-self-start`}
               >
@@ -282,7 +324,10 @@ export function ProfileCard({ data }: { data: DashboardData }) {
                 onClick={flipToBack}
                 className={`${PILL} justify-self-end`}
               >
-                <LayoutDashboard className="size-3.5 shrink-0" aria-hidden="true" />
+                <LayoutDashboard
+                  className="size-3.5 shrink-0"
+                  aria-hidden="true"
+                />
                 <span>Stats</span>
               </button>
             </div>
@@ -320,7 +365,8 @@ export function ProfileCard({ data }: { data: DashboardData }) {
                 >
                   {imageError ? (
                     <div className="grid h-full w-full place-items-center font-display text-2xl font-semibold text-black/60 dark:text-white/70">
-                      MT
+                      {PROFILE.firstName.charAt(0)}
+                      {PROFILE.lastName.charAt(0)}
                     </div>
                   ) : (
                     <>
@@ -353,20 +399,39 @@ export function ProfileCard({ data }: { data: DashboardData }) {
                   {PROFILE.title}
                 </p>
 
-                {/* Availability. Same pill language as the top bar buttons, so
-                    it reads as part of the chrome and not as a separate alert. */}
-                <a
-                  href={PROFILE.calUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${PROFILE.status}. ${PROFILE.statusDetail}. Open booking calendar`}
-                  title={PROFILE.statusDetail}
-                  className={`${PILL} mx-auto mt-[var(--gap)] max-w-full px-3`}
-                >
-                  <CalendarDays className="size-3.5 shrink-0" aria-hidden="true" />
-                  <span className="truncate">{PROFILE.status}</span>
-                  <ChevronRight className="size-3.5 shrink-0" aria-hidden="true" />
-                </a>
+                {/* Availability. Clickable when calUrl is set, static otherwise. */}
+                {PROFILE.calUrl ? (
+                  <a
+                    href={PROFILE.calUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${PROFILE.status}. ${PROFILE.statusDetail}. Open booking calendar`}
+                    title={PROFILE.statusDetail}
+                    className={`${PILL} mx-auto mt-[var(--gap)] max-w-full px-3`}
+                  >
+                    <CalendarDays
+                      className="size-3.5 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span className="truncate">{PROFILE.status}</span>
+                    <ChevronRight
+                      className="size-3.5 shrink-0"
+                      aria-hidden="true"
+                    />
+                  </a>
+                ) : (
+                  <div
+                    role="status"
+                    aria-label={PROFILE.status}
+                    className={`${PILL} mx-auto mt-[var(--gap)] max-w-full px-3`}
+                  >
+                    <CalendarDays
+                      className="size-3.5 shrink-0"
+                      aria-hidden="true"
+                    />
+                    <span className="truncate">{PROFILE.status}</span>
+                  </div>
+                )}
               </div>
 
               {/* About text */}
@@ -376,16 +441,31 @@ export function ProfileCard({ data }: { data: DashboardData }) {
 
               {/* Three actions: two peers, then one white full-width button. */}
               <div className="mt-[var(--gap)] grid grid-cols-2 gap-2">
-                <a href={PROFILE.portfolioUrl} target="_blank" rel="noopener noreferrer" aria-label="My portfolio" className={TILE_SECONDARY}>
+                <a
+                  href={PROFILE.portfolioUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="My portfolio"
+                  className={TILE_SECONDARY}
+                >
                   <span className={ICON_SECONDARY}>
                     <User className="size-[14px] shrink-0" aria-hidden="true" />
                   </span>
                   <span className={TILE_LABEL}>My Portfolio</span>
                 </a>
 
-                <a href={PROFILE.studioUrl} target="_blank" rel="noopener noreferrer" aria-label="My studio" className={TILE_SECONDARY}>
+                <a
+                  href={PROFILE.studioUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="My studio"
+                  className={TILE_SECONDARY}
+                >
                   <span className={ICON_SECONDARY}>
-                    <Layers className="size-[14px] shrink-0" aria-hidden="true" />
+                    <Layers
+                      className="size-[14px] shrink-0"
+                      aria-hidden="true"
+                    />
                   </span>
                   <span className={TILE_LABEL}>My Studio</span>
                 </a>
@@ -403,13 +483,23 @@ export function ProfileCard({ data }: { data: DashboardData }) {
                   className={`col-span-2 flex h-[var(--tile-h)] items-center justify-center gap-2 rounded-xl border border-black bg-black font-display text-[11px] font-semibold text-white transition-colors hover:bg-neutral-800 active:bg-neutral-700 dark:border-white dark:bg-white dark:text-neutral-900 dark:hover:bg-neutral-100 dark:active:bg-neutral-200 ${FOCUS_RING}`}
                 >
                   {copyState === "done" ? (
-                    <Check className="size-[15px] shrink-0 stroke-[2.5]" aria-hidden="true" />
+                    <Check
+                      className="size-[15px] shrink-0 stroke-[2.5]"
+                      aria-hidden="true"
+                    />
                   ) : copyState === "failed" ? (
-                    <TriangleAlert className="size-[15px] shrink-0" aria-hidden="true" />
+                    <TriangleAlert
+                      className="size-[15px] shrink-0"
+                      aria-hidden="true"
+                    />
                   ) : (
                     <Mail className="size-[15px] shrink-0" aria-hidden="true" />
                   )}
-                  {copyState === "done" ? "Copied!" : copyState === "failed" ? "Failed" : "Copy Email"}
+                  {copyState === "done"
+                    ? "Copied!"
+                    : copyState === "failed"
+                      ? "Failed"
+                      : "Copy Email"}
                 </button>
                 <span className="sr-only" aria-live="polite">
                   {copyState === "done"
@@ -434,7 +524,10 @@ export function ProfileCard({ data }: { data: DashboardData }) {
                       Find me elsewhere
                     </h2>
                   </div>
-                  <ul aria-labelledby="find-me-elsewhere" className="flex items-center justify-center gap-2">
+                  <ul
+                    aria-labelledby="find-me-elsewhere"
+                    className="flex items-center justify-center gap-2"
+                  >
                     {SOCIALS.map((social) => (
                       <li key={social.id}>
                         <Tooltip>
@@ -446,7 +539,10 @@ export function ProfileCard({ data }: { data: DashboardData }) {
                               aria-label={social.label}
                               className={SOCIAL_BUTTON}
                             >
-                              <BrandMark path={social.path} color={social[markColor]} />
+                              <BrandMark
+                                path={social.path}
+                                color={social[markColor]}
+                              />
                             </a>
                           </TooltipTrigger>
                           <TooltipContent
@@ -462,7 +558,6 @@ export function ProfileCard({ data }: { data: DashboardData }) {
                   </ul>
                 </div>
               </section>
-
             </div>
           </div>
 
