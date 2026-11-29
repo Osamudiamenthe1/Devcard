@@ -278,8 +278,7 @@ export function ProfileCard({ data }: { data: DashboardData }) {
   return (
     <div
       ref={wrapperRef}
-      className="flip-scene mx-auto w-full max-w-[340px] px-2 sm:max-w-[356px] sm:px-0"
-      onMouseMove={handleMouseMove}
+className="flip-scene mx-auto w-full max-w-[420px] px-2 sm:max-w-[460px] sm:px-0"      onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
     >
       <div
