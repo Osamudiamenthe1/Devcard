@@ -1,5 +1,12 @@
 import type { DashboardData } from "@/lib/dashboard-data";
-import { cached, formatCount, getJson, HttpError, relativeDate, type SourceResult } from "./shared";
+import {
+  cached,
+  formatCount,
+  getJson,
+  HttpError,
+  relativeDate,
+  type SourceResult,
+} from "./shared";
 
 type GitHubUser = { followers: number; public_repos: number };
 type GitHubRepo = {
@@ -10,14 +17,25 @@ type GitHubRepo = {
   updated_at: string;
 };
 type SearchResult = { total_count: number };
-type Level = "NONE" | "FIRST_QUARTILE" | "SECOND_QUARTILE" | "THIRD_QUARTILE" | "FOURTH_QUARTILE";
+type Level =
+  | "NONE"
+  | "FIRST_QUARTILE"
+  | "SECOND_QUARTILE"
+  | "THIRD_QUARTILE"
+  | "FOURTH_QUARTILE";
 type GraphQL = {
   data?: {
     user?: {
       contributionsCollection?: {
         contributionCalendar?: {
           totalContributions: number;
-          weeks: { contributionDays: { date: string; contributionCount: number; contributionLevel: Level }[] }[];
+          weeks: {
+            contributionDays: {
+              date: string;
+              contributionCount: number;
+              contributionLevel: Level;
+            }[];
+          }[];
         };
       };
     };
@@ -44,12 +62,12 @@ export type GitHubStats = {
 };
 
 export async function fetchGitHub(): Promise<SourceResult<GitHubStats>> {
-  const token = process.env.GITHUB_TOKEN;
-  const username = process.env.GITHUB_USERNAME || "osamudiamenthe1";
-  if (!token) return { state: "missing", data: null, message: "GITHUB_TOKEN is not set" };
+  const token = (process.env.GITHUB_TOKEN ?? "").replace(/\s/g, "");  const username = (process.env.GITHUB_USERNAME ?? "").trim() || "Osamudiamenthe1";
+  if (!token)
+    return { state: "missing", data: null, message: "GITHUB_TOKEN is not set" };
 
   try {
-    const data = await cached("github", async () => {
+    const data = await cached("github-v2", async () => {
       const headers = {
         Accept: "application/vnd.github+json",
         Authorization: `Bearer ${token}`,
@@ -59,8 +77,14 @@ export async function fetchGitHub(): Promise<SourceResult<GitHubStats>> {
 
       const [user, repos, commits, pulls, calendar] = await Promise.all([
         getJson<GitHubUser>(`${base}/users/${username}`, headers),
-        getJson<GitHubRepo[]>(`${base}/users/${username}/repos?per_page=100&sort=updated`, headers),
-        getJson<SearchResult>(`${base}/search/commits?q=author:${username}&per_page=1`, headers).catch(() => null),
+        getJson<GitHubRepo[]>(
+          `${base}/users/${username}/repos?per_page=100&sort=updated`,
+          headers,
+        ),
+        getJson<SearchResult>(
+          `${base}/search/commits?q=author:${username}&per_page=1`,
+          headers,
+        ).catch(() => null),
         getJson<SearchResult>(
           `${base}/search/issues?q=is:pr+author:${username}+is:merged&per_page=1`,
           headers,
@@ -72,10 +96,15 @@ export async function fetchGitHub(): Promise<SourceResult<GitHubStats>> {
       // "Best" means most starred. The date breaks ties between equally
       // starred repos so the list stays stable across fetches.
       const best = [...repos]
-        .sort((a, b) => b.stargazers_count - a.stargazers_count || b.updated_at.localeCompare(a.updated_at))
+        .sort(
+          (a, b) =>
+            b.stargazers_count - a.stargazers_count ||
+            b.updated_at.localeCompare(a.updated_at),
+        )
         .slice(0, 5);
 
-      const calendarData = calendar?.data?.user?.contributionsCollection?.contributionCalendar;
+      const calendarData =
+        calendar?.data?.user?.contributionsCollection?.contributionCalendar;
       const weeks = calendarData?.weeks ?? [];
       const hasCalendar = Boolean(calendarData);
 
@@ -94,7 +123,9 @@ export async function fetchGitHub(): Promise<SourceResult<GitHubStats>> {
       const contributions = hasCalendar
         ? weeks
             .slice(-WEEKS)
-            .flatMap((week) => week.contributionDays.map((day) => LEVEL[day.contributionLevel]))
+            .flatMap((week) =>
+              week.contributionDays.map((day) => LEVEL[day.contributionLevel]),
+            )
         : [];
 
       return {
@@ -122,11 +153,18 @@ export async function fetchGitHub(): Promise<SourceResult<GitHubStats>> {
     return { state: "live", data };
   } catch (error) {
     const status = error instanceof HttpError ? ` (${error.status})` : "";
-    return { state: "error", data: null, message: `GitHub request failed${status}` };
+    return {
+      state: "error",
+      data: null,
+      message: `GitHub request failed${status}`,
+    };
   }
 }
 
-async function fetchCalendar(username: string, headers: HeadersInit): Promise<GraphQL> {
+async function fetchCalendar(
+  username: string,
+  headers: HeadersInit,
+): Promise<GraphQL> {
   const response = await fetch("https://api.github.com/graphql", {
     method: "POST",
     headers,
@@ -143,6 +181,7 @@ async function fetchCalendar(username: string, headers: HeadersInit): Promise<Gr
       }`,
       variables: { login: username },
     }),
+    cache: "no-store",
   });
   if (!response.ok) throw new HttpError(response.status, "/graphql");
   return (await response.json()) as GraphQL;

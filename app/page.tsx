@@ -1,12 +1,7 @@
 import { ProfileCard } from "@/components/profile-card";
 import { getDashboardData } from "@/lib/stats";
-import {
-  DESCRIPTION,
-  PROFILE,
-  SITE_URL,
-  SKILLS,
-  SOCIALS,
-} from "@/lib/site";
+import { DESCRIPTION, PROFILE, SITE_URL, SKILLS, SOCIALS } from "@/lib/site";
+export const dynamic = "force-dynamic";
 
 const TITLE = `${PROFILE.name} | ${PROFILE.jobTitle}`;
 

@@ -47,10 +47,18 @@ export function relativeDate(iso: string): string {
 }
 
 export async function getJson<T>(url: string, headers: HeadersInit): Promise<T> {
-  const response = await fetch(url, {
-    headers,
-    next: { revalidate: 0 },
-  });
-  if (!response.ok) throw new HttpError(response.status, new URL(url).pathname);
-  return (await response.json()) as T;
+  let lastError: Error | null = null;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const response = await fetch(url, { headers, cache: "no-store" });      if (!response.ok) {
+        throw new HttpError(response.status, new URL(url).pathname);
+      }
+      return (await response.json()) as T;
+    } catch (error) {
+      lastError = error as Error;
+      // Wait a moment before retrying
+      await new Promise((res) => setTimeout(res, attempt * 1000));
+    }
+  }
+  throw lastError;
 }
